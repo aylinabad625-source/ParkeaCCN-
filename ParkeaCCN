@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <!-- Optimizaciones específicas para APK -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#3B82F6">
+    <meta name="msapplication-navbutton-color" content="#3B82F6">
+    
+    <!-- Prevenir zoom y optimizar para APK -->
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <meta name="mobile-web-app-title" content="Estacionamiento">
+    
+    <title>Sistema de Estacionamiento - APK</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        /* Optimizaciones específicas para APK */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        input, textarea, select {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+        
+        /* Optimizaciones universales para móviles */
+        @media (max-width: 768px) {
+            html, body {
+                height: 100%;
+                overflow-x: hidden;
+                -webkit-text-size-adjust: 100%;
+                -ms-text-size-adjust: 100%;
+            }
+            
+            .container-mobile {
+                width: 100vw;
+                min-height: 100%;
+                padding: 0;
+                margin: 0;
+            }
+            
+            .btn-mobile {
+                min-height: 48px;
+                font-size: 16px;
+                padding: 12px 16px;
+                touch-action: manipulation;
+                -webkit-tap-highlight-color: transparent;
+            }
+            
+            .input-mobile {
+                min-height: 44px;
+                font-size: 16px;
+                padding: 12px 16px;
+                -webkit-appearance: none;
+                border-radius: 8px;
+            }
+            
+            .modal-mobile {
+                margin: 0 !important;
+                width: 100vw !important;
+                height: 100% !important;
+                border-radius: 0 !important;
+                max-width: none !important;
+                max-height: none !important;
+                overflow-y: auto;
+            }
+            
+            .grid-mobile {
+                grid-template-columns: 1fr !important;
+                gap: 12px;
+            }
+            
+            .text-mobile {
+                font-size: 14px;
+                line-height: 1.5;
+            }
+            
+            .header-mobile {
+                padding: 8px 16px;
+                min-height: 60px;
+                display: flex;
+                align-items: center;
+            }
+            
+            .main-mobile {
+                padding: 12px;
+                margin: 0;
+                max-width: none;
+                width: 100%;
+            }
+            
+            .section-mobile {
+                padding: 16px;
+                margin-bottom: 12px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .btn-mobile {
+                min-height: 44px;
+                font-size: 14px;
+                padding: 10px 12px;
+            }
+            
+            .input-mobile {
+                min-height: 40px;
+                font-size: 14px;
+                padding: 10px 12px;
+            }
+            
+            .main-mobile {
+                padding: 8px;
+            }
+            
+            .section-mobile {
+                padding: 12px;
+                margin-bottom: 8px;
+            }
+            
+            .header-mobile {
+                padding: 6px 12px;
+                min-height: 56px;
+            }
+        }
+        
+        @media (max-width: 768px) and (orientation: landscape) {
+            .header-mobile {
+                padding: 8px 16px;
+            }
+            
+            .section-mobile {
+                padding: 12px;
+                margin-bottom: 12px;
+            }
+            
+            .grid-landscape {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .btn-landscape {
+                min-height: 48px;
+                padding: 8px 12px;
+            }
+        }
+        
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .main-tablet {
+                max-width: 100%;
+                padding: 24px;
+            }
+        }
+        
+        .modal-responsive {
+            max-height: 95%;
+            overflow-y: auto;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        input[type="url"],
+        input[type="search"],
+        textarea,
+        select {
+            font-size: 16px !important;
+        }
+        
+        .overflow-safe {
+            overflow-x: hidden;
+            word-wrap: break-word;
+            word-break: break-word;
+        }
+        
+        @media (max-width: 768px) {
+            ::-webkit-scrollbar {
+                width: 4px;
+            }
+            
+            ::-webkit-scrollbar-track {
+                background: #f1f1f1;
+            }
+            
+            ::-webkit-scrollbar-thumb {
+                background: #c1c1c1;
+                border-radius: 2px;
+            }
+        }
+        
+        /* Estilos específicos para APK */
+        .apk-optimized {
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+        
+        /* Prevenir selección accidental */
+        .no-select {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        /* Botones optimizados para touch */
+        .touch-button {
+            min-width: 44px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+<body class="min-h-full bg-gradient-to-br from-blue-50 to-indigo-100 font-sans apk-optimized">
+    <!-- Pantalla de Login -->
+    <div id="pantallaLogin" class="min-h-full flex items-center justify-center p-4 md:p-0 container-mobile">
+        <div class="bg-white rounded-xl shadow-2xl p-6 md:p-8 w-full max-w-md md:mx-4 modal-mobile md:modal-responsive">
+            <div class="text-center mb-6 md:mb-8">
+                <div class="text-4xl md:text-6xl mb-3 md:mb-4">🚗</div>
+                <h1 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">Sistema de Estacionamiento</h1>
+                <p class="text-gray-600 text-sm md:text-base">Selecciona tu tipo de usuario</p>
+            </div>
+            
+            <div class="space-y-3 md:space-y-4">
+                <button onclick="mostrarLoginGerente()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 md:py-4 px-6 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-3 btn-mobile touch-button">
+                    <span class="text-xl md:text-2xl">👨‍💼</span>
+                    <span class="text-base md:text-lg">Gerente</span>
+                </button>
+                <button onclick="iniciarSesionEmpleado()" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 md:py-4 px-6 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-3 btn-mobile touch-button">
+                    <span class="text-xl md:text-2xl">👨‍💻</span>
+                    <span class="text-base md:text-lg">Empleado</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sistema Principal -->
+    <div id="sistemaPrincipal" class="min-h-full flex flex-col hidden container-mobile">
+        <header class="bg-white shadow-lg">
+            <div class="w-full px-4 md:px-6 py-3 md:py-4 flex justify-between items-center header-mobile">
+                <h1 class="text-lg md:text-3xl font-bold text-gray-800 truncate no-select">🚗 <span class="hidden sm:inline">Sistema de</span> Estacionamiento</h1>
+                <div class="flex items-center space-x-2 md:space-x-4">
+                    <span id="usuarioActual" class="text-xs md:text-sm bg-blue-100 text-blue-800 px-2 md:px-3 py-1 rounded-full font-medium max-w-32 md:max-w-none truncate no-select"></span>
+                    <button onclick="cerrarSesion()" class="bg-red-500 hover:bg-red-600 text-white px-3 md:px-4 py-2 rounded-lg text-xs md:text-sm font-medium transition-colors duration-200 touch-button">
+                        <span class="hidden sm:inline">Cerrar Sesión</span>
+                        <span class="sm:hidden">Salir</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 w-full px-4 md:px-6 py-4 md:py-8 main-mobile md:max-w-6xl md:mx-auto">
+            <!-- Sección de Entrada -->
+            <div class="bg-white rounded-xl shadow-lg p-4 md:p-8 mb-4 md:mb-8 section-mobile">
+                <h2 class="text-lg md:text-2xl font-semibold text-gray-800 mb-4 md:mb-6 flex items-center flex-wrap no-select">
+                    <span class="bg-green-100 text-green-800 px-2 md:px-3 py-1 rounded-full text-xs md:text-sm mr-2 md:mr-3">ENTRADA</span>
+                    <span class="text-sm md:text-xl">Selecciona el tipo de vehículo</span>
+                </h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 grid-mobile grid-landscape">
+                    <button onclick="registrarEntrada('moto')" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-4 md:py-4 px-3 md:px-6 rounded-lg transition-colors duration-200 flex flex-col items-center space-y-1 md:space-y-2 btn-mobile btn-landscape touch-button">
+                        <span class="text-xl md:text-2xl">🏍️</span>
+                        <span class="text-sm md:text-base">Moto</span>
+                        <span class="text-xs opacity-80">10 min gratis</span>
+                    </button>
+                    <button onclick="registrarEntrada('bici')" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-4 md:py-4 px-3 md:px-6 rounded-lg transition-colors duration-200 flex flex-col items-center space-y-1 md:space-y-2 btn-mobile btn-landscape touch-button">
+                        <span class="text-xl md:text-2xl">🚲</span>
+                        <span class="text-sm md:text-base">Bici</span>
+                        <span class="text-xs opacity-80">Desde $8</span>
+                    </button>
+                    <button onclick="registrarEntrada('camioneta')" class="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-4 md:py-4 px-3 md:px-6 rounded-lg transition-colors duration-200 flex flex-col items-center space-y-1 md:space-y-2 btn-mobile btn-landscape touch-button">
+                        <span class="text-xl md:text-2xl">🚙</span>
+                        <span class="text-sm md:text-base">Camioneta</span>
+                        <span class="text-xs opacity-80">$15/hora</span>
+                    </button>
+                    <button onclick="registrarEntrada('coche')" class="bg-purple-500 hover:bg-purple-600 text-white font-semibold py-4 md:py-4 px-3 md:px-6 rounded-lg transition-colors duration-200 flex flex-col items-center space-y-1 md:space-y-2 btn-mobile btn-landscape touch-button">
+                        <span class="text-xl md:text-2xl">🚗</span>
+                        <span class="text-sm md:text-base">Coche</span>
+                        <span class="text-xs opacity-80">$13/hora</span>
+                    </button>
+                </div>
+                
+                <!-- Tabla de Tarifas Colapsable -->
+                <div class="mt-4 md:mt-8">
+                    <button onclick="toggleTablaTarifas()" class="w-full bg-gray-100 hover:bg-gray-200 p-3 md:p-4 rounded-lg transition-colors duration-200 flex items-center justify-between touch-button">
+                        <div class="flex items-center space-x-2 md:space-x-3">
+                            <span class="text-lg md:text-2xl">📋</span>
+                            <span class="text-sm md:text-lg font-semibold text-gray-800">Ver Tabla de Tarifas</span>
+                        </div>
+                        <span id="iconoTablaTarifas" class="text-lg md:text-2xl text-gray-600 transform transition-transform duration-200">▼</span>
+                    </button>
+                    
+                    <div id="tablaTarifas" class="hidden mt-3 md:mt-4 bg-gray-50 p-4 md:p-6 rounded-lg">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 text-xs md:text-sm">
+                            <div class="bg-white p-4 rounded-lg">
+                                <h4 class="font-semibold text-blue-600 mb-2">🏍️ Moto</h4>
+                                <div class="space-y-1 text-gray-700 text-xs">
+                                    <div>• 0-10 min: $0 (GRATIS)</div>
+                                    <div>• 10-30 min: $10</div>
+                                    <div>• 30-59 min: $13</div>
+                                    <div>• 1-10 horas: $15</div>
+                                    <div>• 11 horas: $16</div>
+                                    <div>• 12 horas: $17</div>
+                                    <div>• 13-15 horas: $18</div>
+                                    <div>• 16-17 horas: $20</div>
+                                    <div>• 18-20 horas: $23</div>
+                                    <div>• 20-22 horas: $25</div>
+                                    <div>• 23-24 horas: $30</div>
+                                    <div>• 25+ horas: $30 + $1/hora extra</div>
+                                </div>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg">
+                                <h4 class="font-semibold text-green-600 mb-2">🚲 Bici</h4>
+                                <div class="space-y-1 text-gray-700">
+                                    <div>• 0-59 min: $8</div>
+                                    <div>• 1-11 horas: $10</div>
+                                    <div>• 12-16 horas: $12</div>
+                                    <div>• 17-20 horas: $15</div>
+                                    <div>• 21-24 horas: $18</div>
+                                    <div>• +24 horas: +$0.50/hora</div>
+                                </div>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg">
+                                <h4 class="font-semibold text-purple-600 mb-2">🚗 Coche</h4>
+                                <div class="space-y-1 text-gray-700">
+                                    <div>• 0-4 horas: $13/hora</div>
+                                    <div>• 5-10 horas: $65 fijo</div>
+                                    <div>• +10 horas: +$6.50/hora</div>
+                                </div>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg">
+                                <h4 class="font-semibold text-orange-600 mb-2">🚙 Camioneta</h4>
+                                <div class="space-y-1 text-gray-700">
+                                    <div>• 0-4 horas: $15/hora</div>
+                                    <div>• 5-10 horas: $75 fijo</div>
+                                    <div>• +10 horas: +$7.50/hora</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de Salida -->
+            <div class="bg-white rounded-xl shadow-lg p-4 md:p-8 mb-4 md:mb-8 section-mobile">
+                <h2 class="text-lg md:text-2xl font-semibold text-gray-800 mb-4 md:mb-6 flex items-center flex-wrap no-select">
+                    <span class="bg-red-100 text-red-800 px-2 md:px-3 py-1 rounded-full text-xs md:text-sm mr-2 md:mr-3">SALIDA</span>
+                    <span class="text-sm md:text-xl">Ingresa el número de cliente</span>
+                </h2>
+                <div class="flex flex-col gap-3 md:gap-4">
+                    <div class="flex-1">
+                        <label for="numeroCliente" class="block text-sm font-medium text-gray-700 mb-2">Número de Cliente</label>
+                        <input type="number" id="numeroCliente" placeholder="Ej: 100, 101, 102..." min="100" max="600" class="w-full px-4 py-3 md:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-base md:text-lg input-mobile" inputmode="numeric">
+                    </div>
+                    <div class="w-full">
+                        <button onclick="procesarSalida()" class="w-full md:w-auto bg-red-500 hover:bg-red-600 text-white font-semibold py-3 md:py-3 px-6 md:px-8 rounded-lg transition-colors duration-200 btn-mobile touch-button">
+                            Procesar Salida
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de Funciones Adicionales -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 grid-mobile">
+                <!-- Corte de Caja -->
+                <div class="bg-white rounded-xl shadow-lg p-4 md:p-8 section-mobile">
+                    <h2 class="text-lg md:text-2xl font-semibold text-gray-800 mb-4 md:mb-6 flex items-center flex-wrap no-select">
+                        <span class="bg-yellow-100 text-yellow-800 px-2 md:px-3 py-1 rounded-full text-xs md:text-sm mr-2 md:mr-3">CORTE</span>
+                        <span class="text-sm md:text-xl">Corte de Caja</span>
+                    </h2>
+                    <button onclick="realizarCorte()" class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-4 md:py-4 px-4 md:px-6 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 md:space-x-3 btn-mobile touch-button">
+                        <span class="text-xl md:text-2xl">💰</span>
+                        <span class="text-sm md:text-base">Realizar Corte del Día</span>
+                    </button>
+                </div>
+
+                <!-- Soporte -->
+                <div class="bg-white rounded-xl shadow-lg p-4 md:p-8 section-mobile">
+                    <h2 class="text-lg md:text-2xl font-semibold text-gray-800 mb-4 md:mb-6 flex items-center flex-wrap no-select">
+                        <span class="bg-purple-100 text-purple-800 px-2 md:px-3 py-1 rounded-full text-xs md:text-sm mr-2 md:mr-3">SOPORTE</span>
+                        <span class="text-sm md:text-xl">Centro de Ayuda</span>
+                    </h2>
+                    <div class="space-y-2 md:space-y-3">
+                        <button onclick="reportarProblema()" class="w-full bg-purple-500 hover:bg-purple-600 text-white font-semibold py-3 md:py-3 px-3 md:px-4 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 btn-mobile touch-button">
+                            <span class="text-lg md:text-xl">🚨</span>
+                            <span class="text-sm md:text-base">Reportar Problema</span>
+                        </button>
+                        <button onclick="tarjetaPerdida()" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 md:py-3 px-3 md:px-4 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 btn-mobile touch-button">
+                            <span class="text-lg md:text-xl">🎫</span>
+                            <span class="text-sm md:text-base">Tarjeta Perdida</span>
+                        </button>
+                        <button onclick="verReporteDetallado()" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 md:py-3 px-3 md:px-4 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 btn-mobile touch-button">
+                            <span class="text-lg md:text-xl">📊</span>
+                            <span class="text-sm md:text-base">Ver Reporte del Día</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de Gerente (Solo visible para gerentes) -->
+            <div id="panelGerente" class="mt-4 md:mt-8 bg-white rounded-xl shadow-lg p-4 md:p-8 hidden section-mobile">
+                <h2 class="text-lg md:text-2xl font-semibold text-gray-800 mb-4 md:mb-6 flex items-center flex-wrap no-select">
+                    <span class="bg-blue-100 text-blue-800 px-2 md:px-3 py-1 rounded-full text-xs md:text-sm mr-2 md:mr-3">GERENTE</span>
+                    <span class="text-sm md:text-xl">Panel de Administración</span>
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-6 grid-mobile">
+                    <div class="bg-blue-50 p-4 md:p-6 rounded-lg">
+                        <h3 class="text-sm md:text-lg font-semibold text-blue-800 mb-2 no-select">Vehículos Activos</h3>
+                        <div class="text-2xl md:text-3xl font-bold text-blue-600 no-select" id="vehiculosActivos">0</div>
+                    </div>
+                    <div class="bg-green-50 p-4 md:p-6 rounded-lg">
+                        <h3 class="text-sm md:text-lg font-semibold text-green-800 mb-2 no-select">Ingresos del Día</h3>
+                        <div class="text-2xl md:text-3xl font-bold text-green-600 no-select" id="ingresosDia">$0</div>
+                    </div>
+                    <div class="bg-purple-50 p-4 md:p-6 rounded-lg">
+                        <h3 class="text-sm md:text-lg font-semibold text-purple-800 mb-2 no-select">Total Vehículos Hoy</h3>
+                        <div class="text-2xl md:text-3xl font-bold text-purple-600 no-select" id="totalVehiculosHoy">0</div>
+                    </div>
+                </div>
+                <div class="mt-4 md:mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-2 md:gap-4 grid-mobile">
+                    <button onclick="verReporteDetallado()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 md:py-3 px-4 md:px-6 rounded-lg transition-colors duration-200 text-xs md:text-sm btn-mobile touch-button">
+                        Ver Reporte Detallado
+                    </button>
+                    <button onclick="verHistorialCortes()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 md:py-3 px-4 md:px-6 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-1 md:space-x-2 text-xs md:text-sm btn-mobile touch-button">
+                        <span class="text-lg md:text-xl">📚</span>
+                        <span>Historial de Cortes</span>
+                    </button>
+                    <button onclick="descargarTarjetasActivas()" class="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 md:py-3 px-4 md:px-6 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-1 md:space-x-2 text-xs md:text-sm btn-mobile touch-button">
+                        <span class="text-lg md:text-xl">📋</span>
+                        <span>Descargar Tarjetas Activas</span>
+                    </button>
+                    <button onclick="descargarReporteCompleto()" class="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 md:py-3 px-4 md:px-6 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-1 md:space-x-2 text-xs md:text-sm btn-mobile touch-button">
+                        <span class="text-lg md:text-xl">📊</span>
+                        <span>Descargar Reporte Completo</span>
+                    </button>
+                    <button onclick="limpiarDatos()" class="bg-red-600 hover:bg-red-700 text-white font-semibold py-3 md:py-3 px-4 md:px-6 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-1 md:space-x-2 text-xs md:text-sm btn-mobile touch-button">
+                        <span class="text-lg md:text-xl">🗑️</span>
+                        <span>Limpiar Sistema</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para registro de entrada -->
+    <div id="modalEntrada" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4 md:p-0">
+        <div class="bg-white rounded-xl md:rounded-xl shadow-2xl p-6 md:p-8 w-full max-w-md md:mx-4 relative modal-responsive">
+            <button onclick="cerrarModal()" class="absolute top-3 md:top-4 right-3 md:right-4 text-gray-400 hover:text-gray-600 text-xl md:text-2xl font-bold w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors duration-200 touch-button">
+                ×
+            </button>
+            <div class="text-center mb-4 md:mb-6">
+                <div class="text-3xl md:text-4xl mb-2" id="vehiculoIcon"></div>
+                <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-2">Registro de Entrada</h3>
+                <div class="bg-blue-100 text-blue-800 px-3 md:px-4 py-2 rounded-lg">
+                    <span class="text-xs md:text-sm font-medium">Número de Cliente:</span>
+                    <div class="text-2xl md:text-3xl font-bold" id="numeroGenerado"></div>
+                </div>
+            </div>
+            
+            <form onsubmit="guardarRegistro(event)">
+                <div class="mb-4 md:mb-6">
+                    <label for="nombreCliente" class="block text-sm font-medium text-gray-700 mb-2">Nombre del Cliente</label>
+                    <input type="text" id="nombreCliente" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent input-mobile" placeholder="Ingresa el nombre completo">
+                </div>
+                
+                <div class="flex gap-3">
+                    <button type="button" onclick="cerrarModal()" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-3 px-4 rounded-lg transition-colors duration-200 btn-mobile touch-button">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 px-4 rounded-lg transition-colors duration-200 btn-mobile touch-button">
+                        Confirmar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para mostrar información de salida -->
+    <div id="modalSalida" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4 md:p-0">
+        <div class="bg-white rounded-xl shadow-2xl p-6 md:p-8 w-full max-w-md md:mx-4 relative modal-responsive">
+            <button onclick="cerrarModalSalida()" class="absolute top-3 md:top-4 right-3 md:right-4 text-gray-400 hover:text-gray-600 text-xl md:text-2xl font-bold w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors duration-200 touch-button">
+                ×
+            </button>
+            <div class="text-center">
+                <div class="text-3xl md:text-4xl mb-3 md:mb-4">✅</div>
+                <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-3 md:mb-4">Información del Cliente</h3>
+                <div id="infoSalida" class="bg-gray-50 p-3 md:p-4 rounded-lg mb-4 md:mb-6 text-left text-sm md:text-base">
+                </div>
+                <button onclick="cerrarModalSalida()" class="w-full bg-red-500 hover:bg-red-600 text-white font-semibold py-3 px-4 rounded-lg transition-colors duration-200 btn-mobile touch-button">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Corte de Caja -->
+    <div id="modalCorte" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-2 md:p-4">
+        <div class="bg-white rounded-xl shadow-2xl p-4 md:p-8 w-full max-w-lg md:mx-4 relative modal-responsive max-h-screen overflow-y-auto">
+            <button onclick="cerrarModalCorte()" class="absolute top-3 md:top-4 right-3 md:right-4 text-gray-400 hover:text-gray-600 text-xl md:text-2xl font-bold w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors duration-200 touch-button">
+                ×
+            </button>
+            <div class="text-center mb-4 md:mb-6">
+                <div class="text-3xl md:text-4xl mb-3 md:mb-4">💰</div>
+                <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-3 md:mb-4">Corte de Caja del Día</h3>
+                
+                <div class="mb-4 md:mb-6 space-y-2 md:space-y-3">
+                    <button onclick="finalizarYGuardarCorte()" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 btn-mobile touch-button">
+                        <span class="text-lg md:text-xl">💾</span>
+                        <span class="text-sm md:text-base">Finalizar y Guardar Corte</span>
+                    </button>
+                    <button onclick="cerrarModalCorte()" class="w-full bg-gray-500 hover:bg-gray-600 text-white font-semibold py-3 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 btn-mobile touch-button">
+                        <span class="text-lg md:text-xl">↩️</span>
+                        <span class="text-sm md:text-base">Regresar sin Guardar</span>
+                    </button>
+                </div>
+                
+                <div id="resumenCorte" class="bg-yellow-50 p-4 md:p-6 rounded-lg text-left text-sm md:text-base">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Reporte Problema -->
+    <div id="modalReporte" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-md w-full mx-4 relative">
+            <button onclick="cerrarModalReporte()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-2xl font-bold w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors duration-200 touch-button">
+                ×
+            </button>
+            <div class="text-center mb-6">
+                <div class="text-4xl mb-4">🚨</div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">Reportar Problema</h3>
+            </div>
+            
+            <form onsubmit="enviarReporte(event)">
+                <div class="mb-4">
+                    <label for="tipoProblema" class="block text-sm font-medium text-gray-700 mb-2">Tipo de Problema</label>
+                    <select id="tipoProblema" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        <option value="">Selecciona un problema</option>
+                        <option value="sistema">Problema del Sistema</option>
+                        <option value="hardware">Problema de Hardware</option>
+                        <option value="cliente">Problema con Cliente</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+                
+                <div class="mb-6">
+                    <label for="descripcionProblema" class="block text-sm font-medium text-gray-700 mb-2">Descripción</label>
+                    <textarea id="descripcionProblema" required rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Describe el problema detalladamente..."></textarea>
+                </div>
+                
+                <div class="flex gap-3">
+                    <button type="button" onclick="cerrarModalReporte()" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-3 px-4 rounded-lg transition-colors duration-200 touch-button">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="flex-1 bg-purple-500 hover:bg-purple-600 text-white font-semibold py-3 px-4 rounded-lg transition-colors duration-200 touch-button">
+                        Enviar Reporte
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Tarjeta Perdida -->
+    <div id="modalTarjeta" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-md w-full mx-4 relative">
+            <button onclick="cerrarModalTarjeta()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-2xl font-bold w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors duration-200 touch-button">
+                ×
+            </button>
+            <div class="text-center mb-6">
+                <div class="text-4xl mb-4">🎫</div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">Tarjeta Perdida</h3>
+                <div class="bg-orange-100 text-orange-800 p-3 rounded-lg text-sm mb-4">
+                    <strong>Costo de tarjeta perdida: $50 MXN</strong><br>
+                    Se sumará a la tarifa de estacionamiento
+                </div>
+            </div>
+            
+            <form onsubmit="procesarTarjetaPerdida(event)">
+                <div class="mb-4">
+                    <label for="numeroTarjetaPerdida" class="block text-sm font-medium text-gray-700 mb-2">Número de Tarjeta</label>
+                    <input type="number" id="numeroTarjetaPerdida" required min="100" max="600" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent" placeholder="Número de la tarjeta perdida">
+                </div>
+                
+                <div class="flex gap-3">
+                    <button type="button" onclick="cerrarModalTarjeta()" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-3 px-4 rounded-lg transition-colors duration-200 touch-button">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 px-4 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 touch-button">
+                        <span class="text-xl">💰</span>
+                        <span>Procesar</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Autenticación de Gerente -->
+    <div id="modalLoginGerente" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-md w-full mx-4 relative">
+            <button onclick="cerrarModalLoginGerente()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-2xl font-bold w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors duration-200 touch-button">
+                ×
+            </button>
+            <div class="text-center mb-6">
+                <div class="text-4xl mb-4">🔐</div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-2">Acceso de Gerente</h3>
+                <p class="text-gray-600">Ingresa el PIN de seguridad</p>
+            </div>
+            
+            <form onsubmit="verificarPinGerente(event)">
+                <div class="mb-6">
+                    <label for="pinGerente" class="block text-sm font-medium text-gray-700 mb-2">PIN de Gerente</label>
+                    <input type="password" id="pinGerente" required maxlength="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-center text-2xl tracking-widest" placeholder="••••">
+                </div>
+                
+                <div id="errorPin" class="hidden mb-4 p-3 bg-red-100 text-red-700 rounded-lg text-sm text-center">
+                    PIN incorrecto. Inténtalo de nuevo.
+                </div>
+                
+                <div class="flex gap-3">
+                    <button type="button" onclick="cerrarModalLoginGerente()" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-3 px-4 rounded-lg transition-colors duration-200 touch-button">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors duration-200 touch-button">
+                        Ingresar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Reporte Detallado -->
+    <div id="modalReporteDetallado" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-2 md:p-4">
+        <div class="bg-white rounded-xl shadow-2xl p-4 md:p-8 w-full max-w-4xl md:mx-4 max-h-[95%] overflow-y-auto relative modal-responsive">
+            <button onclick="cerrarModalReporteDetallado()" class="absolute top-3 md:top-4 right-3 md:right-4 text-gray-400 hover:text-gray-600 text-xl md:text-2xl font-bold w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors duration-200 z-10 touch-button">
+                ×
+            </button>
+            <div class="text-center mb-4 md:mb-6">
+                <div class="text-3xl md:text-4xl mb-3 md:mb-4">📊</div>
+                <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-3 md:mb-4">Reporte Detallado del Día</h3>
+                <div id="reporteDetallado" class="text-left text-sm md:text-base">
+                </div>
+                <button onclick="cerrarModalReporteDetallado()" class="mt-4 md:mt-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 btn-mobile touch-button">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Historial de Cortes -->
+    <div id="modalHistorialCortes" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-2 md:p-4">
+        <div class="bg-white rounded-xl shadow-2xl p-4 md:p-8 w-full max-w-5xl md:mx-4 max-h-[95%] overflow-y-auto relative modal-responsive">
+            <button onclick="cerrarModalHistorialCortes()" class="absolute top-3 md:top-4 right-3 md:right-4 text-gray-400 hover:text-gray-600 text-xl md:text-2xl font-bold w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors duration-200 z-10 touch-button">
+                ×
+            </button>
+            <div class="text-center mb-4 md:mb-6">
+                <div class="text-3xl md:text-4xl mb-3 md:mb-4">📚</div>
+                <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-3 md:mb-4">Historial de Cortes de Caja</h3>
+                
+                <div class="mb-4 md:mb-6 flex flex-col md:flex-row gap-2 md:gap-4 justify-center">
+                    <button onclick="descargarHistorialCortes()" class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 md:py-3 px-4 md:px-6 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 text-sm md:text-base btn-mobile touch-button">
+                        <span class="text-lg md:text-xl">📥</span>
+                        <span>Descargar Historial Completo</span>
+                    </button>
+                    <button onclick="limpiarHistorialCortes()" class="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 md:py-3 px-4 md:px-6 rounded-lg transition-colors duration-200 flex items-center justify-center space-x-2 text-sm md:text-base btn-mobile touch-button">
+                        <span class="text-lg md:text-xl">🗑️</span>
+                        <span>Limpiar Historial</span>
+                    </button>
+                </div>
+                
+                <div id="historialCortes" class="text-left text-sm md:text-base">
+                </div>
+                <button onclick="cerrarModalHistorialCortes()" class="mt-4 md:mt-6 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 btn-mobile touch-button">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let contadorClientes = 100;
+        let registros = {};
+        let tipoVehiculoActual = '';
+        let usuarioActual = '';
+        let ingresosDiarios = 0;
+        let totalVehiculosHoy = 0;
+        let historialSalidas = [];
+        let tarjetasPerdidas = new Set();
+        let numerosOcupados = new Set();
+        let historialCortes = [];
+
+        const STORAGE_KEYS = {
+            CONTADOR: 'estacionamiento_contador',
+            REGISTROS: 'estacionamiento_registros',
+            INGRESOS: 'estacionamiento_ingresos',
+            TOTAL_VEHICULOS: 'estacionamiento_total_vehiculos',
+            HISTORIAL: 'estacionamiento_historial',
+            TARJETAS_PERDIDAS: 'estacionamiento_tarjetas_perdidas',
+            NUMEROS_OCUPADOS: 'estacionamiento_numeros_ocupados',
+            HISTORIAL_CORTES: 'estacionamiento_historial_cortes'
+        };
+
+        function calcularTarifa(vehiculo, tiempoEnHoras) {
+            const tiempoEnMinutos = tiempoEnHoras * 60;
+            
+            switch(vehiculo) {
+                case 'moto':
+                    if (tiempoEnMinutos <= 10) return 0;
+                    if (tiempoEnMinutos <= 30) return 10;
+                    if (tiempoEnMinutos <= 59) return 13;
+                    if (tiempoEnHoras <= 10) return 15;
+                    if (tiempoEnHoras <= 11) return 16;
+                    if (tiempoEnHoras <= 12) return 17;
+                    if (tiempoEnHoras <= 15) return 18;
+                    if (tiempoEnHoras <= 17) return 20;
+                    if (tiempoEnHoras <= 20) return 23;
+                    if (tiempoEnHoras <= 22) return 25;
+                    if (tiempoEnHoras <= 24) return 30;
+                    const horasExtraMoto = tiempoEnHoras - 24;
+                    return 30 + (horasExtraMoto * 1);
+                    
+                case 'bici':
+                    if (tiempoEnMinutos <= 59) return 8;
+                    if (tiempoEnHoras <= 11) return 10;
+                    if (tiempoEnHoras <= 16) return 12;
+                    if (tiempoEnHoras <= 20) return 15;
+                    if (tiempoEnHoras <= 24) return 18;
+                    const horasAdicionalesBici = tiempoEnHoras - 24;
+                    return 18 + (horasAdicionalesBici * 0.50);
+                    
+                case 'coche':
+                    if (tiempoEnHoras <= 4) return Math.ceil(tiempoEnHoras) * 13;
+                    if (tiempoEnHoras <= 10) return 65;
+                    const horasAdicionalesCoche = tiempoEnHoras - 10;
+                    return 65 + (Math.ceil(horasAdicionalesCoche) * 6.50);
+                    
+                case 'camioneta':
+                    if (tiempoEnHoras <= 4) return Math.ceil(tiempoEnHoras) * 15;
+                    if (tiempoEnHoras <= 10) return 75;
+                    const horasAdicionalesCamioneta = tiempoEnHoras - 10;
+                    return 75 + (Math.ceil(horasAdicionalesCamioneta) * 7.50);
+                    
+                default:
+                    return 0;
+            }
+        }
+
+        function cargarDatos() {
+            try {
+                contadorClientes = parseInt(localStorage.getItem(STORAGE_KEYS.CONTADOR)) || 100;
+                ingresosDiarios = parseFloat(localStorage.getItem(STORAGE_KEYS.INGRESOS)) || 0;
+                totalVehiculosHoy = parseInt(localStorage.getItem(STORAGE_KEYS.TOTAL_VEHICULOS)) || 0;
+                
+                const registrosGuardados = localStorage.getItem(STORAGE_KEYS.REGISTROS);
+                if (registrosGuardados) {
+                    const registrosTemp = JSON.parse(registrosGuardados);
+                    Object.keys(registrosTemp).forEach(key => {
+                        registrosTemp[key].fechaEntradaObj = new Date(registrosTemp[key].fechaEntradaObj);
+                    });
+                    registros = registrosTemp;
+                }
+                
+                const historialGuardado = localStorage.getItem(STORAGE_KEYS.HISTORIAL);
+                if (historialGuardado) {
+                    historialSalidas = JSON.parse(historialGuardado);
+                }
+                
+                const tarjetasPerdidasGuardadas = localStorage.getItem(STORAGE_KEYS.TARJETAS_PERDIDAS);
+                if (tarjetasPerdidasGuardadas) {
+                    tarjetasPerdidas = new Set(JSON.parse(tarjetasPerdidasGuardadas));
+                }
+                
+                const numerosOcupadosGuardados = localStorage.getItem(STORAGE_KEYS.NUMEROS_OCUPADOS);
+                if (numerosOcupadosGuardados) {
+                    numerosOcupados = new Set(JSON.parse(numerosOcupadosGuardados));
+                }
+                
+                const historialCortesGuardado = localStorage.getItem(STORAGE_KEYS.HISTORIAL_CORTES);
+                if (historialCortesGuardado) {
+                    historialCortes = JSON.parse(historialCortesGuardado);
+                }
+                
+            } catch (error) {
+                console.error('Error al cargar datos:', error);
+            }
+        }
+
+        function guardarDatos() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.CONTADOR, contadorClientes.toString());
+                localStorage.setItem(STORAGE_KEYS.REGISTROS, JSON.stringify(registros));
+                localStorage.setItem(STORAGE_KEYS.INGRESOS, ingresosDiarios.toString());
+                localStorage.setItem(STORAGE_KEYS.TOTAL_VEHICULOS, totalVehiculosHoy.toString());
+                localStorage.setItem(STORAGE_KEYS.HISTORIAL, JSON.stringify(historialSalidas));
+                localStorage.setItem(STORAGE_KEYS.TARJETAS_PERDIDAS, JSON.stringify(Array.from(tarjetasPerdidas)));
+                localStorage.setItem(STORAGE_KEYS.NUMEROS_OCUPADOS, JSON.stringify(Array.from(numerosOcupados)));
+                localStorage.setItem(STORAGE_KEYS.HISTORIAL_CORTES, JSON.stringify(historialCortes));
+            } catch (error) {
+                console.error('Error al guardar datos:', error);
+            }
+        }
+
+        window.addEventListener('load', function() {
+            cargarDatos();
+            if (usuarioActual === 'gerente') {
+                actualizarEstadisticas();
+            }
+        });
+
+        const iconosVehiculos = {
+            'moto': '🏍️',
+            'bici': '🚲',
+            'camioneta': '🚙',
+            'coche': '🚗'
+        };
+
+        const PIN_GERENTE = '0493';
+
+        function mostrarLoginGerente() {
+            document.getElementById('modalLoginGerente').classList.remove('hidden');
+            document.getElementById('modalLoginGerente').classList.add('flex');
+            document.getElementById('pinGerente').value = '';
+            document.getElementById('errorPin').classList.add('hidden');
+        }
+
+        function cerrarModalLoginGerente() {
+            document.getElementById('modalLoginGerente').classList.add('hidden');
+            document.getElementById('modalLoginGerente').classList.remove('flex');
+        }
+
+        function verificarPinGerente(event) {
+            event.preventDefault();
+            
+            const pinIngresado = document.getElementById('pinGerente').value;
+            
+            if (pinIngresado === PIN_GERENTE) {
+                cerrarModalLoginGerente();
+                iniciarSesion('gerente');
+            } else {
+                document.getElementById('errorPin').classList.remove('hidden');
+                document.getElementById('pinGerente').value = '';
+            }
+        }
+
+        function iniciarSesionEmpleado() {
+            iniciarSesion('empleado');
+        }
+
+        function iniciarSesion(tipoUsuario) {
+            usuarioActual = tipoUsuario;
+            
+            document.getElementById('pantallaLogin').classList.add('hidden');
+            document.getElementById('sistemaPrincipal').classList.remove('hidden');
+            
+            const usuarioTexto = tipoUsuario === 'gerente' ? '👨‍💼 Gerente' : '👨‍💻 Empleado';
+            document.getElementById('usuarioActual').textContent = usuarioTexto;
+            
+            if (tipoUsuario === 'gerente') {
+                document.getElementById('panelGerente').classList.remove('hidden');
+                actualizarEstadisticas();
+            }
+        }
+
+        function cerrarSesion() {
+            usuarioActual = '';
+            document.getElementById('sistemaPrincipal').classList.add('hidden');
+            document.getElementById('pantallaLogin').classList.remove('hidden');
+            document.getElementById('panelGerente').classList.add('hidden');
+        }
+
+        function obtenerSiguienteNumero() {
+            while (numerosOcupados.has(contadorClientes) || tarjetasPerdidas.has(contadorClientes)) {
+                contadorClientes++;
+                if (contadorClientes > 600) {
+                    contadorClientes = 100;
+                }
+            }
+            return contadorClientes;
+        }
+
+        function registrarEntrada(tipoVehiculo) {
+            tipoVehiculoActual = tipoVehiculo;
+            const numeroCliente = obtenerSiguienteNumero();
+            
+            document.getElementById('vehiculoIcon').textContent = iconosVehiculos[tipoVehiculo];
+            document.getElementById('numeroGenerado').textContent = numeroCliente;
+            document.getElementById('nombreCliente').value = '';
+            
+            document.getElementById('modalEntrada').classList.remove('hidden');
+            document.getElementById('modalEntrada').classList.add('flex');
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalEntrada').classList.add('hidden');
+            document.getElementById('modalEntrada').classList.remove('flex');
+        }
+
+        function guardarRegistro(event) {
+            event.preventDefault();
+            
+            const numeroCliente = document.getElementById('numeroGenerado').textContent;
+            const nombreCliente = document.getElementById('nombreCliente').value;
+            const fechaEntradaObj = new Date();
+            const fechaEntrada = fechaEntradaObj.toLocaleString('es-ES');
+            
+            registros[numeroCliente] = {
+                nombre: nombreCliente,
+                vehiculo: tipoVehiculoActual,
+                fechaEntrada: fechaEntrada,
+                fechaEntradaObj: fechaEntradaObj,
+                numero: numeroCliente
+            };
+            
+            numerosOcupados.add(parseInt(numeroCliente));
+            contadorClientes++;
+            
+            if (contadorClientes > 600) {
+                contadorClientes = 100;
+            }
+            
+            guardarDatos();
+            cerrarModal();
+            actualizarEstadisticas();
+            
+            mostrarNotificacion(`✅ Registro exitoso!\nCliente: ${nombreCliente}\nNúmero: ${numeroCliente}\nVehículo: ${tipoVehiculoActual.charAt(0).toUpperCase() + tipoVehiculoActual.slice(1)}`);
+        }
+
+        function procesarSalida() {
+            const numeroCliente = document.getElementById('numeroCliente').value.trim();
+            
+            if (!numeroCliente) {
+                mostrarNotificacion('⚠️ Por favor ingresa un número de cliente');
+                return;
+            }
+            
+            const registro = registros[numeroCliente];
+            
+            if (!registro) {
+                mostrarNotificacion('❌ No se encontró un cliente con ese número');
+                return;
+            }
+            
+            const fechaSalida = new Date();
+            const fechaEntrada = new Date(registro.fechaEntradaObj);
+            const tiempoTranscurrido = (fechaSalida - fechaEntrada) / (1000 * 60 * 60);
+            const costoTotal = calcularTarifa(registro.vehiculo, tiempoTranscurrido);
+            
+            historialSalidas.push({
+                ...registro,
+                fechaSalida: fechaSalida.toLocaleString('es-ES'),
+                costoTotal: costoTotal,
+                tiempoReal: tiempoTranscurrido
+            });
+            
+            ingresosDiarios += costoTotal;
+            totalVehiculosHoy++;
+            
+            document.getElementById('infoSalida').innerHTML = `
+                <div class="space-y-3">
+                    <div><strong>Número:</strong> ${registro.numero}</div>
+                    <div><strong>Cliente:</strong> ${registro.nombre}</div>
+                    <div><strong>Vehículo:</strong> ${iconosVehiculos[registro.vehiculo]} ${registro.vehiculo.charAt(0).toUpperCase() + registro.vehiculo.slice(1)}</div>
+                    <div><strong>Entrada:</strong> ${registro.fechaEntrada}</div>
+                    <div><strong>Salida:</strong> ${fechaSalida.toLocaleString('es-ES')}</div>
+                    <div><strong>Tiempo:</strong> ${tiempoTranscurrido.toFixed(2)} horas</div>
+                    <div class="bg-green-100 text-green-800 p-3 rounded-lg text-center">
+                        <strong class="text-lg">TOTAL A PAGAR: $${costoTotal.toFixed(2)} MXN</strong>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('modalSalida').classList.remove('hidden');
+            document.getElementById('modalSalida').classList.add('flex');
+            
+            document.getElementById('numeroCliente').value = '';
+            
+            delete registros[numeroCliente];
+            numerosOcupados.delete(parseInt(numeroCliente));
+            
+            guardarDatos();
+            actualizarEstadisticas();
+        }
+
+        function cerrarModalSalida() {
+            document.getElementById('modalSalida').classList.add('hidden');
+            document.getElementById('modalSalida').classList.remove('flex');
+        }
+
+        function realizarCorte() {
+            const fecha = new Date().toLocaleDateString('es-ES');
+            const hora = new Date().toLocaleTimeString('es-ES');
+            
+            let resumenPorVehiculo = {
+                'moto': { cantidad: 0, ingresos: 0 },
+                'bici': { cantidad: 0, ingresos: 0 },
+                'camioneta': { cantidad: 0, ingresos: 0 },
+                'coche': { cantidad: 0, ingresos: 0 }
+            };
+            
+            historialSalidas.forEach(salida => {
+                resumenPorVehiculo[salida.vehiculo].cantidad++;
+                resumenPorVehiculo[salida.vehiculo].ingresos += salida.costoTotal;
+            });
+            
+            document.getElementById('resumenCorte').innerHTML = `
+                <div class="space-y-4">
+                    <div class="text-center border-b pb-3">
+                        <h4 class="text-lg font-bold">Corte del ${fecha} - ${hora}</h4>
+                        <p class="text-sm text-gray-600 mt-1">Usuario: ${usuarioActual === 'gerente' ? '👨‍💼 Gerente' : '👨‍💻 Empleado'}</p>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <h5 class="font-semibold text-gray-700">Resumen por Vehículo:</h5>
+                        ${Object.entries(resumenPorVehiculo).map(([tipo, datos]) => `
+                            <div class="flex justify-between items-center bg-white p-2 rounded">
+                                <span>${iconosVehiculos[tipo]} ${tipo.charAt(0).toUpperCase() + tipo.slice(1)}</span>
+                                <span>${datos.cantidad} vehículos - $${datos.ingresos.toFixed(2)} MXN</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="border-t pt-3">
+                        <div class="flex justify-between items-center text-lg font-bold">
+                            <span>Total del Día:</span>
+                            <span class="text-green-600">$${ingresosDiarios.toFixed(2)} MXN</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm text-gray-600 mt-2">
+                            <span>Vehículos procesados:</span>
+                            <span>${totalVehiculosHoy}</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm text-gray-600">
+                            <span>Vehículos activos:</span>
+                            <span>${Object.keys(registros).length}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('modalCorte').classList.remove('hidden');
+            document.getElementById('modalCorte').classList.add('flex');
+        }
+
+        function cerrarModalCorte() {
+            document.getElementById('modalCorte').classList.add('hidden');
+            document.getElementById('modalCorte').classList.remove('flex');
+        }
+
+        function finalizarYGuardarCorte() {
+            const fecha = new Date().toLocaleDateString('es-ES');
+            const hora = new Date().toLocaleTimeString('es-ES');
+            
+            // Crear resumen por vehículo
+            let resumenPorVehiculo = {
+                'moto': { cantidad: 0, ingresos: 0 },
+                'bici': { cantidad: 0, ingresos: 0 },
+                'camioneta': { cantidad: 0, ingresos: 0 },
+                'coche': { cantidad: 0, ingresos: 0 }
+            };
+            
+            historialSalidas.forEach(salida => {
+                resumenPorVehiculo[salida.vehiculo].cantidad++;
+                resumenPorVehiculo[salida.vehiculo].ingresos += salida.costoTotal;
+            });
+            
+            // Guardar el corte en el historial
+            const corteActual = {
+                fecha: fecha,
+                hora: hora,
+                usuario: usuarioActual === 'gerente' ? 'Gerente' : 'Empleado',
+                ingresosTotales: ingresosDiarios,
+                vehiculosProcesados: totalVehiculosHoy,
+                vehiculosActivos: Object.keys(registros).length,
+                resumenPorVehiculo: resumenPorVehiculo,
+                historialSalidas: [...historialSalidas], // Copia del historial
+                fechaCompleta: new Date().toISOString()
+            };
+            
+            historialCortes.push(corteActual);
+            
+            // Reiniciar contadores
+            ingresosDiarios = 0;
+            totalVehiculosHoy = 0;
+            historialSalidas = [];
+            
+            guardarDatos();
+            actualizarEstadisticas();
+            
+            mostrarNotificacion('✅ Corte finalizado y guardado!\n💰 Sistema financiero reiniciado a cero.\n📚 Corte agregado al historial.');
+            
+            cerrarModalCorte();
+        }
+
+        function reportarProblema() {
+            document.getElementById('modalReporte').classList.remove('hidden');
+            document.getElementById('modalReporte').classList.add('flex');
+        }
+
+        function cerrarModalReporte() {
+            document.getElementById('modalReporte').classList.add('hidden');
+            document.getElementById('modalReporte').classList.remove('flex');
+        }
+
+        function enviarReporte(event) {
+            event.preventDefault();
+            
+            const tipo = document.getElementById('tipoProblema').value;
+            const descripcion = document.getElementById('descripcionProblema').value;
+            const fecha = new Date().toLocaleString('es-ES');
+            
+            mostrarNotificacion(`✅ Reporte enviado exitosamente!\nTipo: ${tipo}\nFecha: ${fecha}\nSe notificará al supervisor.`);
+            
+            document.getElementById('tipoProblema').value = '';
+            document.getElementById('descripcionProblema').value = '';
+            
+            cerrarModalReporte();
+        }
+
+        function tarjetaPerdida() {
+            document.getElementById('modalTarjeta').classList.remove('hidden');
+            document.getElementById('modalTarjeta').classList.add('flex');
+        }
+
+        function cerrarModalTarjeta() {
+            document.getElementById('modalTarjeta').classList.add('hidden');
+            document.getElementById('modalTarjeta').classList.remove('flex');
+        }
+
+        function procesarTarjetaPerdida(event) {
+            event.preventDefault();
+            
+            const numeroTarjeta = parseInt(document.getElementById('numeroTarjetaPerdida').value);
+            
+            if (tarjetasPerdidas.has(numeroTarjeta)) {
+                mostrarNotificacion('⚠️ Esta tarjeta ya fue reportada como perdida anteriormente.');
+                return;
+            }
+            
+            const registro = registros[numeroTarjeta.toString()];
+            
+            if (registro) {
+                const fechaSalida = new Date();
+                const fechaEntrada = new Date(registro.fechaEntradaObj);
+                const tiempoTranscurrido = (fechaSalida - fechaEntrada) / (1000 * 60 * 60);
+                const costoEstacionamiento = calcularTarifa(registro.vehiculo, tiempoTranscurrido);
+                const costoTotal = costoEstacionamiento + 50;
+                
+                historialSalidas.push({
+                    ...registro,
+                    fechaSalida: fechaSalida.toLocaleString('es-ES'),
+                    costoTotal: costoTotal,
+                    tiempoReal: tiempoTranscurrido,
+                    tarjetaPerdida: true
+                });
+                
+                ingresosDiarios += costoTotal;
+                totalVehiculosHoy++;
+                
+                delete registros[numeroTarjeta.toString()];
+                numerosOcupados.delete(numeroTarjeta);
+                
+                mostrarNotificacion(`🎫 Tarjeta perdida procesada!\nCliente: ${registro.nombre}\nEstacionamiento: $${costoEstacionamiento.toFixed(2)} MXN\nTarjeta perdida: $50.00 MXN\nTOTAL: $${costoTotal.toFixed(2)} MXN`);
+            } else {
+                mostrarNotificacion('❌ No se encontró un registro activo con ese número de tarjeta.');
+                return;
+            }
+            
+            tarjetasPerdidas.add(numeroTarjeta);
+            
+            guardarDatos();
+            actualizarEstadisticas();
+            
+            cerrarModalTarjeta();
+        }
+
+        function actualizarEstadisticas() {
+            if (usuarioActual === 'gerente') {
+                document.getElementById('vehiculosActivos').textContent = Object.keys(registros).length;
+                document.getElementById('ingresosDia').textContent = `$${ingresosDiarios.toFixed(2)}`;
+                document.getElementById('totalVehiculosHoy').textContent = totalVehiculosHoy;
+            }
+        }
+
+        function verReporteDetallado() {
+            const fecha = new Date().toLocaleDateString('es-ES');
+            
+            let reporteHTML = `
+                <div class="space-y-6">
+                    <div class="text-center border-b pb-4">
+                        <h4 class="text-xl font-bold">Reporte Detallado - ${fecha}</h4>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h5 class="font-semibold text-blue-800 mb-3">Vehículos Activos (${Object.keys(registros).length})</h5>
+                            <div class="space-y-2 max-h-40 overflow-y-auto">
+                                ${Object.values(registros).map(registro => `
+                                    <div class="bg-white p-2 rounded text-sm">
+                                        <div class="font-medium">${registro.numero} - ${registro.nombre}</div>
+                                        <div class="text-gray-600">${iconosVehiculos[registro.vehiculo]} ${registro.vehiculo} - ${registro.fechaEntrada}</div>
+                                    </div>
+                                `).join('') || '<div class="text-gray-500 italic">No hay vehículos activos</div>'}
+                            </div>
+                        </div>
+                        
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h5 class="font-semibold text-green-800 mb-3">Salidas del día (${historialSalidas.length})</h5>
+                            <div class="space-y-2 max-h-40 overflow-y-auto">
+                                ${historialSalidas.slice(-10).reverse().map(salida => `
+                                    <div class="bg-white p-2 rounded text-sm">
+                                        <div class="font-medium">${salida.numero} - ${salida.nombre}</div>
+                                        <div class="text-gray-600">${iconosVehiculos[salida.vehiculo]} ${salida.vehiculo} - $${salida.costoTotal.toFixed(2)} MXN</div>
+                                        ${salida.tarjetaPerdida ? '<div class="text-orange-600 text-xs">🎫 Incluye tarjeta perdida</div>' : ''}
+                                    </div>
+                                `).join('') || '<div class="text-gray-500 italic">No hay salidas registradas</div>'}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-yellow-50 p-4 rounded-lg">
+                        <h5 class="font-semibold text-yellow-800 mb-3">Resumen Financiero</h5>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div>Ingresos totales: <span class="font-bold">$${ingresosDiarios.toFixed(2)} MXN</span></div>
+                            <div>Vehículos procesados: <span class="font-bold">${totalVehiculosHoy}</span></div>
+                            <div>Promedio por vehículo: <span class="font-bold">$${totalVehiculosHoy > 0 ? (ingresosDiarios / totalVehiculosHoy).toFixed(2) : '0.00'} MXN</span></div>
+                            <div>Vehículos activos: <span class="font-bold">${Object.keys(registros).length}</span></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('reporteDetallado').innerHTML = reporteHTML;
+            document.getElementById('modalReporteDetallado').classList.remove('hidden');
+            document.getElementById('modalReporteDetallado').classList.add('flex');
+        }
+
+        function cerrarModalReporteDetallado() {
+            document.getElementById('modalReporteDetallado').classList.add('hidden');
+            document.getElementById('modalReporteDetallado').classList.remove('flex');
+        }
+
+        function limpiarDatos() {
+            if (usuarioActual !== 'gerente') return;
+            
+            if (Object.keys(registros).length > 0) {
+                mostrarNotificacion('❌ No se pueden limpiar los datos.\nHay vehículos activos en el estacionamiento.');
+                return;
+            }
+            
+            const confirmacion = confirm('¿Estás seguro de que deseas limpiar todos los datos del sistema?\n\nEsta acción no se puede deshacer.');
+            
+            if (confirmacion) {
+                Object.values(STORAGE_KEYS).forEach(key => {
+                    localStorage.removeItem(key);
+                });
+                
+                contadorClientes = 100;
+                registros = {};
+                ingresosDiarios = 0;
+                totalVehiculosHoy = 0;
+                historialSalidas = [];
+                tarjetasPerdidas = new Set();
+                numerosOcupados = new Set();
+                historialCortes = [];
+                
+                actualizarEstadisticas();
+                mostrarNotificacion('✅ Datos del sistema limpiados exitosamente.\n📚 Se eliminó también el historial de cortes.');
+            }
+        }
+
+        function toggleTablaTarifas() {
+            const tabla = document.getElementById('tablaTarifas');
+            const icono = document.getElementById('iconoTablaTarifas');
+            
+            if (tabla.classList.contains('hidden')) {
+                tabla.classList.remove('hidden');
+                icono.textContent = '▲';
+            } else {
+                tabla.classList.add('hidden');
+                icono.textContent = '▼';
+            }
+        }
+
+        function descargarTarjetasActivas() {
+            if (usuarioActual !== 'gerente') {
+                mostrarNotificacion('❌ Solo el gerente puede descargar reportes.');
+                return;
+            }
+            
+            const fecha = new Date().toLocaleDateString('es-ES');
+            const hora = new Date().toLocaleTimeString('es-ES');
+            
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "REPORTE DE TARJETAS ACTIVAS\n";
+            csvContent += `Fecha: ${fecha} - Hora: ${hora}\n`;
+            csvContent += `Generado por: Gerente\n\n`;
+            csvContent += "Numero,Nombre del Cliente,Tipo de Vehiculo,Fecha de Entrada,Horas Transcurridas\n";
+            
+            Object.values(registros).forEach(registro => {
+                const fechaEntrada = new Date(registro.fechaEntradaObj);
+                const ahora = new Date();
+                const horasTranscurridas = ((ahora - fechaEntrada) / (1000 * 60 * 60)).toFixed(2);
+                
+                csvContent += `${registro.numero},"${registro.nombre}",${registro.vehiculo},"${registro.fechaEntrada}",${horasTranscurridas}\n`;
+            });
+            
+            csvContent += `\nTotal de vehiculos activos: ${Object.keys(registros).length}\n`;
+            csvContent += `Reporte generado el: ${new Date().toLocaleString('es-ES')}\n`;
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `tarjetas_activas_${fecha.replace(/\//g, '-')}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            mostrarNotificacion(`📋 Descarga completada!\nArchivo: tarjetas_activas_${fecha.replace(/\//g, '-')}.csv\n\n✅ Puedes abrir este archivo en Excel:\n1. Abre Excel\n2. Archivo > Abrir\n3. Selecciona el archivo CSV\n4. Elige "Delimitado" y "Coma" como separador`);
+        }
+
+        function descargarReporteCompleto() {
+            if (usuarioActual !== 'gerente') {
+                mostrarNotificacion('❌ Solo el gerente puede descargar reportes.');
+                return;
+            }
+            
+            const fecha = new Date().toLocaleDateString('es-ES');
+            const hora = new Date().toLocaleTimeString('es-ES');
+            
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "REPORTE COMPLETO DEL SISTEMA DE ESTACIONAMIENTO\n";
+            csvContent += `Fecha: ${fecha} - Hora: ${hora}\n`;
+            csvContent += `Generado por: Gerente\n\n`;
+            
+            // Resumen general
+            csvContent += "=== RESUMEN GENERAL ===\n";
+            csvContent += `Vehiculos activos,${Object.keys(registros).length}\n`;
+            csvContent += `Ingresos del dia,$${ingresosDiarios.toFixed(2)} MXN\n`;
+            csvContent += `Total vehiculos procesados hoy,${totalVehiculosHoy}\n`;
+            csvContent += `Promedio por vehiculo,$${totalVehiculosHoy > 0 ? (ingresosDiarios / totalVehiculosHoy).toFixed(2) : '0.00'} MXN\n\n`;
+            
+            // Vehículos activos
+            csvContent += "=== VEHICULOS ACTIVOS ===\n";
+            csvContent += "Numero,Nombre,Vehiculo,Fecha Entrada,Horas Transcurridas,Costo Estimado\n";
+            
+            Object.values(registros).forEach(registro => {
+                const fechaEntrada = new Date(registro.fechaEntradaObj);
+                const ahora = new Date();
+                const horasTranscurridas = (ahora - fechaEntrada) / (1000 * 60 * 60);
+                const costoEstimado = calcularTarifa(registro.vehiculo, horasTranscurridas);
+                
+                csvContent += `${registro.numero},"${registro.nombre}",${registro.vehiculo},"${registro.fechaEntrada}",${horasTranscurridas.toFixed(2)},$${costoEstimado.toFixed(2)}\n`;
+            });
+            
+            // Historial de salidas
+            csvContent += "\n=== HISTORIAL DE SALIDAS (DESDE ULTIMO CORTE) ===\n";
+            csvContent += "Numero,Nombre,Vehiculo,Fecha Entrada,Fecha Salida,Horas,Costo Total,Tarjeta Perdida\n";
+            
+            historialSalidas.forEach(salida => {
+                const tarjetaPerdida = salida.tarjetaPerdida ? 'SI' : 'NO';
+                csvContent += `${salida.numero},"${salida.nombre}",${salida.vehiculo},"${salida.fechaEntrada}","${salida.fechaSalida}",${salida.tiempoReal.toFixed(2)},$${salida.costoTotal.toFixed(2)},${tarjetaPerdida}\n`;
+            });
+            
+            // Resumen por tipo de vehículo
+            csvContent += "\n=== RESUMEN POR TIPO DE VEHICULO ===\n";
+            csvContent += "Tipo,Cantidad,Ingresos Totales\n";
+            
+            let resumenPorVehiculo = {
+                'moto': { cantidad: 0, ingresos: 0 },
+                'bici': { cantidad: 0, ingresos: 0 },
+                'camioneta': { cantidad: 0, ingresos: 0 },
+                'coche': { cantidad: 0, ingresos: 0 }
+            };
+            
+            historialSalidas.forEach(salida => {
+                resumenPorVehiculo[salida.vehiculo].cantidad++;
+                resumenPorVehiculo[salida.vehiculo].ingresos += salida.costoTotal;
+            });
+            
+            Object.entries(resumenPorVehiculo).forEach(([tipo, datos]) => {
+                csvContent += `${tipo},${datos.cantidad},$${datos.ingresos.toFixed(2)}\n`;
+            });
+            
+            // Información del sistema
+            csvContent += "\n=== INFORMACION DEL SISTEMA ===\n";
+            csvContent += `Tarjetas perdidas registradas,${tarjetasPerdidas.size}\n`;
+            csvContent += `Numeros ocupados,${numerosOcupados.size}\n`;
+            csvContent += `Proximo numero disponible,${contadorClientes}\n`;
+            csvContent += `Fecha y hora del reporte,"${new Date().toLocaleString('es-ES')}"\n`;
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `reporte_completo_${fecha.replace(/\//g, '-')}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            mostrarNotificacion(`📊 Descarga completada!\nArchivo: reporte_completo_${fecha.replace(/\//g, '-')}.csv\n\n✅ Para abrir en Excel:\n1. Abre Excel\n2. Archivo > Abrir\n3. Selecciona el archivo CSV\n4. Elige "Delimitado" y "Coma"\n\n📋 El reporte incluye:\n• Resumen general\n• Vehículos activos\n• Historial de salidas\n• Resumen por tipo\n• Info del sistema`);
+        }
+
+        function verHistorialCortes() {
+            if (usuarioActual !== 'gerente') {
+                mostrarNotificacion('❌ Solo el gerente puede ver el historial de cortes.');
+                return;
+            }
+            
+            let historialHTML = '';
+            
+            if (historialCortes.length === 0) {
+                historialHTML = `
+                    <div class="text-center py-8">
+                        <div class="text-4xl mb-4">📭</div>
+                        <p class="text-gray-500 text-lg">No hay cortes registrados aún</p>
+                        <p class="text-gray-400 text-sm mt-2">Los cortes aparecerán aquí después de finalizar el primer corte de caja</p>
+                    </div>
+                `;
+            } else {
+                historialHTML = `
+                    <div class="space-y-4">
+                        <div class="text-center mb-6">
+                            <p class="text-gray-600">Total de cortes registrados: <span class="font-bold text-indigo-600">${historialCortes.length}</span></p>
+                        </div>
+                        
+                        <div class="space-y-4 max-h-96 overflow-y-auto">
+                            ${historialCortes.slice().reverse().map((corte, index) => `
+                                <div class="bg-gray-50 p-4 rounded-lg border-l-4 border-indigo-500">
+                                    <div class="flex justify-between items-start mb-3">
+                                        <div>
+                                            <h4 class="font-bold text-lg text-gray-800">Corte #${historialCortes.length - index}</h4>
+                                            <p class="text-sm text-gray-600">${corte.fecha} - ${corte.hora}</p>
+                                            <p class="text-xs text-gray-500">Realizado por: ${corte.usuario}</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <div class="text-2xl font-bold text-green-600">$${corte.ingresosTotales.toFixed(2)}</div>
+                                            <div class="text-sm text-gray-600">${corte.vehiculosProcesados} vehículos</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+                                        ${Object.entries(corte.resumenPorVehiculo).map(([tipo, datos]) => `
+                                            <div class="bg-white p-2 rounded text-center">
+                                                <div class="text-lg">${iconosVehiculos[tipo]}</div>
+                                                <div class="font-medium">${datos.cantidad}</div>
+                                                <div class="text-gray-600">$${datos.ingresos.toFixed(2)}</div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                    
+                                    <div class="mt-3 pt-3 border-t border-gray-200 flex justify-between text-sm text-gray-600">
+                                        <span>Vehículos activos al momento: ${corte.vehiculosActivos}</span>
+                                        <span>Promedio: $${corte.vehiculosProcesados > 0 ? (corte.ingresosTotales / corte.vehiculosProcesados).toFixed(2) : '0.00'}</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('historialCortes').innerHTML = historialHTML;
+            document.getElementById('modalHistorialCortes').classList.remove('hidden');
+            document.getElementById('modalHistorialCortes').classList.add('flex');
+        }
+
+        function cerrarModalHistorialCortes() {
+            document.getElementById('modalHistorialCortes').classList.add('hidden');
+            document.getElementById('modalHistorialCortes').classList.remove('flex');
+        }
+
+        function descargarHistorialCortes() {
+            if (usuarioActual !== 'gerente') {
+                mostrarNotificacion('❌ Solo el gerente puede descargar el historial.');
+                return;
+            }
+            
+            if (historialCortes.length === 0) {
+                mostrarNotificacion('⚠️ No hay cortes registrados para descargar.');
+                return;
+            }
+            
+            const fecha = new Date().toLocaleDateString('es-ES');
+            const hora = new Date().toLocaleTimeString('es-ES');
+            
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "HISTORIAL COMPLETO DE CORTES DE CAJA\n";
+            csvContent += `Generado el: ${fecha} - ${hora}\n`;
+            csvContent += `Total de cortes registrados: ${historialCortes.length}\n\n`;
+            
+            // Resumen general
+            const totalIngresos = historialCortes.reduce((sum, corte) => sum + corte.ingresosTotales, 0);
+            const totalVehiculos = historialCortes.reduce((sum, corte) => sum + corte.vehiculosProcesados, 0);
+            
+            csvContent += "=== RESUMEN GENERAL ===\n";
+            csvContent += `Ingresos totales acumulados,$${totalIngresos.toFixed(2)} MXN\n`;
+            csvContent += `Vehiculos procesados totales,${totalVehiculos}\n`;
+            csvContent += `Promedio por corte,$${historialCortes.length > 0 ? (totalIngresos / historialCortes.length).toFixed(2) : '0.00'} MXN\n`;
+            csvContent += `Promedio por vehiculo,$${totalVehiculos > 0 ? (totalIngresos / totalVehiculos).toFixed(2) : '0.00'} MXN\n\n`;
+            
+            // Detalle de cada corte
+            csvContent += "=== DETALLE DE CORTES ===\n";
+            csvContent += "Numero,Fecha,Hora,Usuario,Ingresos,Vehiculos Procesados,Vehiculos Activos,Motos,Bicis,Coches,Camionetas,Ingresos Motos,Ingresos Bicis,Ingresos Coches,Ingresos Camionetas\n";
+            
+            historialCortes.forEach((corte, index) => {
+                csvContent += `${index + 1},"${corte.fecha}","${corte.hora}","${corte.usuario}",$${corte.ingresosTotales.toFixed(2)},${corte.vehiculosProcesados},${corte.vehiculosActivos},`;
+                csvContent += `${corte.resumenPorVehiculo.moto.cantidad},${corte.resumenPorVehiculo.bici.cantidad},${corte.resumenPorVehiculo.coche.cantidad},${corte.resumenPorVehiculo.camioneta.cantidad},`;
+                csvContent += `$${corte.resumenPorVehiculo.moto.ingresos.toFixed(2)},$${corte.resumenPorVehiculo.bici.ingresos.toFixed(2)},$${corte.resumenPorVehiculo.coche.ingresos.toFixed(2)},$${corte.resumenPorVehiculo.camioneta.ingresos.toFixed(2)}\n`;
+            });
+            
+            // Detalle de salidas por corte (opcional, solo los últimos 5 cortes para no hacer el archivo muy grande)
+            csvContent += "\n=== DETALLE DE SALIDAS (ULTIMOS 5 CORTES) ===\n";
+            const ultimosCortes = historialCortes.slice(-5);
+            
+            ultimosCortes.forEach((corte, corteIndex) => {
+                csvContent += `\n--- CORTE ${historialCortes.length - 4 + corteIndex} (${corte.fecha} ${corte.hora}) ---\n`;
+                csvContent += "Numero Cliente,Nombre,Vehiculo,Fecha Entrada,Fecha Salida,Horas,Costo,Tarjeta Perdida\n";
+                
+                corte.historialSalidas.forEach(salida => {
+                    const tarjetaPerdida = salida.tarjetaPerdida ? 'SI' : 'NO';
+                    csvContent += `${salida.numero},"${salida.nombre}",${salida.vehiculo},"${salida.fechaEntrada}","${salida.fechaSalida}",${salida.tiempoReal.toFixed(2)},$${salida.costoTotal.toFixed(2)},${tarjetaPerdida}\n`;
+                });
+            });
+            
+            csvContent += `\nReporte generado el: ${new Date().toLocaleString('es-ES')}\n`;
+            csvContent += `Sistema de Estacionamiento - Historial de Cortes\n`;
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `historial_cortes_${fecha.replace(/\//g, '-')}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            mostrarNotificacion(`📥 Descarga completada!\nArchivo: historial_cortes_${fecha.replace(/\//g, '-')}.csv\n\n📊 El archivo incluye:\n• Resumen general de todos los cortes\n• Detalle de cada corte realizado\n• Desglose por tipo de vehículo\n• Detalle de salidas de los últimos 5 cortes\n\n✅ Para abrir en Excel:\n1. Abre Excel\n2. Archivo > Abrir\n3. Selecciona el archivo CSV\n4. Elige "Delimitado" y "Coma"`);
+        }
+
+        function limpiarHistorialCortes() {
+            if (usuarioActual !== 'gerente') {
+                mostrarNotificacion('❌ Solo el gerente puede limpiar el historial.');
+                return;
+            }
+            
+            if (historialCortes.length === 0) {
+                mostrarNotificacion('⚠️ No hay historial de cortes para limpiar.');
+                return;
+            }
+            
+            const confirmacion = confirm(`¿Estás seguro de que deseas eliminar todo el historial de cortes?\n\nSe eliminarán ${historialCortes.length} cortes registrados.\n\nEsta acción no se puede deshacer.`);
+            
+            if (confirmacion) {
+                historialCortes = [];
+                guardarDatos();
+                
+                // Actualizar la vista del modal si está abierto
+                verHistorialCortes();
+                
+                mostrarNotificacion('✅ Historial de cortes eliminado exitosamente.\n📚 Se han eliminado todos los registros de cortes anteriores.');
+            }
+        }
+
+        function mostrarNotificacion(mensaje) {
+            const notificacion = document.createElement('div');
+            notificacion.className = 'fixed top-4 right-4 bg-white border-l-4 border-blue-500 shadow-lg p-4 rounded-lg z-50 max-w-sm';
+            notificacion.innerHTML = `
+                <div class="flex items-start">
+                    <div class="flex-1">
+                        <p class="text-sm text-gray-700 whitespace-pre-line">${mensaje}</p>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="ml-2 text-gray-400 hover:text-gray-600 touch-button">
+                        <span class="text-lg">×</span>
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(notificacion);
+            
+            setTimeout(() => {
+                if (notificacion.parentElement) {
+                    notificacion.remove();
+                }
+            }, 5000);
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'994c1b3096b6165a',t:'MTc2MTUwNDI3OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
